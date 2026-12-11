@@ -10,6 +10,17 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
 
+    const fetch_exe = b.addExecutable(.{
+        .name = "fetch",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/fetch.zig"),
+            .target = target,
+            .optimize = optimize,
+            .imports = &.{.{ .name = "libaoc", .module = mod }},
+        }),
+    });
+    b.installArtifact(fetch_exe);
+
     const test_filters = b.option(
         []const []const u8,
         "test-filter",
